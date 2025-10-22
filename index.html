@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Edukasi Underweight - Versi Lucu & Menarik!</title>
+    <style>
+        body { 
+            font-family: 'Comic Sans MS', cursive, sans-serif; 
+            margin: 20px; 
+            background: linear-gradient(to bottom, #ffecd2, #fcb69f); 
+            color: #333; 
+            text-align: center; 
+        }
+        .container { 
+            max-width: 900px; 
+            margin: auto; 
+            background: white; 
+            padding: 20px; 
+            border-radius: 20px; 
+            box-shadow: 0 0 20px rgba(0,0,0,0.2); 
+            border: 5px solid #ff6b6b; 
+        }
+        h1 { 
+            color: #ff6b6b; 
+            font-size: 2.5em; 
+            text-shadow: 2px 2px #ffeaa7; 
+        }
+        h2 { 
+            color: #fd79a8; 
+            font-size: 1.8em; 
+        }
+        .section { 
+            margin-bottom: 30px; 
+            padding: 15px; 
+            background: #ffeaa7; 
+            border-radius: 15px; 
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1); 
+        }
+        button { 
+            background: linear-gradient(#ff7675, #fd79a8); 
+            color: white; 
+            border: none; 
+            padding: 12px 20px; 
+            cursor: pointer; 
+            border-radius: 25px; 
+            font-size: 1.1em; 
+            transition: transform 0.2s; 
+        }
+        button:hover { 
+            transform: scale(1.1); 
+            background: linear-gradient(#e17055, #e84393); 
+        }
+        input { 
+            padding: 10px; 
+            margin: 10px; 
+            width: 100%; 
+            max-width: 250px; 
+            border-radius: 15px; 
+            border: 2px solid #fd79a8; 
+            font-family: inherit; 
+        }
+        .quiz { display: none; }
+        .result { font-weight: bold; color: #e17055; font-size: 1.2em; }
+        .fun-fact { font-style: italic; color: #00b894; }
+        .emoji { font-size: 2em; }
+        .animate { animation: bounce 1s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+        .food-game { display: none; margin-top: 20px; }
+        .food-item { display: inline-block; margin: 10px; padding: 10px; background: #ffeaa7; border-radius: 10px; cursor: pointer; transition: background 0.3s; }
+        .food-item:hover { background: #fab1a0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="animate">Aplikasi Edukasi Underweight - Versi Super Lucu! 🍔🥦</h1>
+        <p>Hai teman! Ayo belajar tentang underweight sambil ketawa-ketawa! Klik tombol di bawah untuk petualangan edukasi yang seru. 😄</p>
+        
+        <div class="section">
+            <h2>Apa itu Underweight? 🤔</h2>
+            <p>Underweight itu kayak tubuhmu yang kurus banget, BMI-nya di bawah 18.5! Bisa karena makan kurang, sakit, atau sibuk main game terus. Risikonya? Kamu bisa lemah kayak zombie tanpa energi! 💀 Menurut WHO, yuk jaga kesehatan biar gak jadi "kurus kering" yang lucu tapi bahaya. <span class="fun-fact">Fakta Lucu: Orang underweight kadang makan banyak tapi tetap kurus karena metabolisme super cepat! 🚀</span></p>
+            <p class="emoji">🍎🥑</p>
+        </div>
+        
+        <div class="section">
+            <h2>Kalkulator BMI - Hitung Yuk! 🧮</h2>
+            <p>Masukkan tinggi (cm) dan berat (kg) kamu. Kalau hasilnya underweight, jangan sedih ya, kita bisa perbaiki bareng! 😉</p>
+            <input type="number" id="height" placeholder="Tinggi (cm) - Misal: 170">
+            <input type="number" id="weight" placeholder="Berat (kg) - Misal: 50">
+            <button onclick="calculateBMI()">Hitung BMI Sekarang! 🎉</button>
+            <p id="bmiResult" class="result"></p>
+        </div>
+        
+        <div class="section">
+            <h2>Kuis Interaktif - Uji Otakmu! 🧠</h2>
+            <button onclick="startQuiz()">Mulai Kuis Seru! 🚀</button>
+            <div id="quiz" class="quiz">
+                <p>1. Apa yang bikin tubuh underweight kayak balon kempes? 😅</p>
+                <button onclick="checkAnswer(1, 'Makan kurang')">Makan kurang</button>
+                <button onclick="checkAnswer(1, 'Makan terlalu banyak')">Makan terlalu banyak</button>
+                <p>2. BMI underweight di bawah angka apa? 🤓</p>
+                <button onclick="checkAnswer(2, '18.5')">18.5</button>
+                <button onclick="checkAnswer(2, '25')">25</button>
+                <p id="quizResult" class="result"></p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Game Makanan Seru - Kumpul Nutrisi! 🍕</h2>
+            <button onclick="startFoodGame()">Mulai Game! 🎮</button>
+            <div id="foodGame" class="food-game">
+                <p>Klik makanan sehat untuk kumpul poin nutrisi! Tujuan: Dapatkan 10 poin biar gak underweight lagi. 😋</p>
+                <div class="food-item" onclick="addPoints('🍎', 2)">🍎 (2 poin)</div>
+                <div class="food-item" onclick="addPoints('🥦', 3)">🥦 (3 poin)</div>
+                <div class="food-item" onclick="addPoints('🍗', 4)">🍗 (4 poin)</div>
+                <div class="food-item" onclick="addPoints('🍔', -1)">🍔 (-1 poin - Jangan sering-sering ya!)</div>
+                <p id="gameScore">Poin: 0</p>
+                <p id="gameMessage"></p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Tips Mengatasi Underweight - Yuk Jadi Lebih Kuat! 💪</h2>
+            <ul>
+                <li>Makanlah seperti raja: Kacang, buah, dan protein biar tubuhmu "gemuk" sehat! 🍌</li>
+                <li>Konsultasi dokter - Jangan biarkan tubuhmu jadi "kurus kartun"! 🩺</li>
+                <li>Olahraga ringan, kayak joget di rumah sambil makan coklat. 🍫</li>
+            </ul>
+            <p class="fun-fact">Tip Lucu: Bayangin tubuhmu kayak balon, isi dengan nutrisi biar gak kempes! 🎈</p>
+            <p><strong>Peringatan Seru:</strong> Ini cuma edukasi, bukan dokter! Kalau kamu underweight, temui ahli gizi biar gak jadi "kurus abadi". 😜</p>
+        </div>
+    </div>
+
+    <script>
+        function calculateBMI() {
+            const height = document.getElementById('height').value / 100;
+            const weight = document.getElementById('weight').value;
+            if (height > 0 && weight > 0) {
+                const bmi = (weight / (height * height)).toFixed(2);
+                let status = bmi < 18.5 ? 'Underweight - Yuk makan lebih banyak! 🍲' : bmi < 25 ? 'Normal - Bagus banget! 👍' : 'Overweight - Jaga pola makan ya! 🥗';
+                document.getElementById('bmiResult').innerText = `BMI Kamu: ${bmi} (${status})`;
+            } else {
+                document.getElementById('bmiResult').innerText = 'Eh, masukkan angka yang bener dong! 😅';
+            }
+        }
+        
+        function startQuiz() {
+            document.getElementById('quiz').style.display = 'block';
+        }
+        
+        let score = 0;
+        function checkAnswer(question, answer) {
+            if (question === 1 && answer === 'Makan kurang') score++;
+            if (question === 2 && answer === '18.5') score++;
+            if (question === 2) {
+                document.getElementById('quizResult').innerText = `Skor Kamu: ${score}/2. ${score === 2 ? 'Wah, genius! 🎉' : 'Coba lagi, jangan sedih ya! 😊'}`;
+            }
+        }
+        
+        function startFoodGame() {
+            document.getElementById('foodGame').style.display = 'block';
+        }
+        
+        let points = 0;
+        function addPoints(food, value) {
+            points += value;
+            document.getElementById('gameScore').innerText = `Poin: ${points}`;
+            if (points >= 10) {
+                document.getElementById('gameMessage').innerText = 'Yeay! Kamu menang! Tubuhmu sekarang sehat dan kuat! 🏆';
+            } else if (points < 0) {
+                document.getElementById('gameMessage').innerText = 'Oops, poin minus! Makan makanan sehat dong! 😅';
+            } else {
+                document.getElementById('gameMessage').innerText = `Kamu makan ${food}! Poin bertambah. Lanjutkan!`;
+            }
+        }
+    </script>
+</body>
+</html>
